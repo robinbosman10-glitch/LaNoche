@@ -21,6 +21,8 @@ export const definitions = [
   ['rolaanvraag', 'Vraag een rol aan voor iemand in de gang', false, 'aanvraagbare rollen, beoordelaars en het aanvraag-kanaal'],
   ['sollistatus', 'Forceer update van de sollicitatie-status embeds', true, 'sollicitatiestatussen en bijbehorende berichten'],
   ['ticket-panel', 'Lanceer het ticket panel in dit kanaal', true, 'ticketcategorieën, toegang en het ticketformulier'],
+  ['scenarioedit', 'Voeg achteraf een aanwezige toe aan een scenario', true, 'scenario wijzigen'],
+
 ].map(([name, description, adminOnly, pending]) => ({ name, description, adminOnly, pending }));
 
 export const commands = definitions.map(command => {
@@ -48,3 +50,19 @@ export const commands = definitions.map(command => {
   }
   return builder.toJSON();
 });
+if (command.name === 'scenarioedit') {
+  builder.addStringOption(option =>
+    option
+      .setName('scenario')
+      .setDescription('Scenario ID')
+      .setRequired(true)
+  );
+
+  builder.addUserOption(option =>
+    option
+      .setName('persoon')
+      .setDescription('Vergeten aanwezige')
+      .setRequired(true)
+  );
+}
+
