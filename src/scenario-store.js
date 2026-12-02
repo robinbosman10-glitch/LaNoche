@@ -148,29 +148,4 @@ export function scenarioStore(db){
   recoverScenarioPublishes(guild){return db.prepare("UPDATE scenarios SET publish_status='uncertain' WHERE guild=? AND publish_status='sending'").run(guild).changes;}
  };
 }
-addScenarioParticipant(guild, scenarioId, person) {
-  const scenario = get(guild, scenarioId);
 
-  if (!scenario)
-    fail('Scenario niet gevonden.');
-
-  if (scenario.participants.some(p => p.id === person.id))
-    fail('Deze persoon staat al in het scenario.');
-
-  scenario.participants.push({
-    id: person.id,
-    name: person.name
-  });
-
-  db.prepare(`
-    UPDATE scenarios
-    SET participants = ?
-    WHERE guild = ? AND id = ?
-  `).run(
-    JSON.stringify(scenario.participants),
-    guild,
-    scenarioId
-  );
-
-  return get(guild, scenarioId);
-},
